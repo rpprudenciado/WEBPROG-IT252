@@ -4,7 +4,7 @@ JavaScript and React coursework and projects for Web Programming (`WEBPROG / IT2
 
 ## Structure
 
-- `JS-REACT FILES/REACT DEMO/react-demo/` - Vite + React starter application
+- `JS-REACT FILES/REACT DEMO/react-demo/` - Team Member Directory React + Vite application (`Navbar`, `AddMemberForm`, `MemberCard`, state updates, and derived `onlineCount`)
 - `JS-REACT FILES/REACT PROJECTS/` - Upcoming React projects
 
 ## Running `react-demo` Locally
