@@ -1,19 +1,6 @@
-function buildBadgeSvg(trackName, learnerName) {
-  const safeTrack = trackName.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const safeName = (learnerName || 'Navig8 Learner')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;');
-  const today = new Date().toISOString().slice(0, 10);
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="260" viewBox="0 0 600 260">
-  <rect width="600" height="260" rx="14" fill="#161925" stroke="#EFCD68" stroke-width="2"/>
-  <rect x="16" y="16" width="568" height="228" rx="10" fill="#1c2436" stroke="#03C988" stroke-opacity="0.45"/>
-  <text x="40" y="56" fill="#03C988" font-family="monospace" font-size="13" letter-spacing="2">NAVIG8.TECH VERIFIED PATHWAY</text>
-  <text x="40" y="106" fill="#F3F4F6" font-family="sans-serif" font-size="26" font-weight="bold">${safeTrack}</text>
-  <text x="40" y="144" fill="#EFCD68" font-family="sans-serif" font-size="16">Awarded to: ${safeName}</text>
-  <text x="40" y="210" fill="#99A3B6" font-family="monospace" font-size="12">Completed: ${today} · Structured Career Roadmap</text>
-</svg>`;
-}
+import { useState } from 'react';
+import { buildBadgeSvgString } from '../utils/badgeSvg.js';
+import BadgePreview from './BadgePreview.jsx';
 
 function RoadmapView({
   selectedTrack,
@@ -25,6 +12,8 @@ function RoadmapView({
   onClearTrack,
   onBrowseTracks,
 }) {
+  const [costFilter, setCostFilter] = useState('all');
+
   if (!selectedTrack) {
     return (
       <section className="win-card rounded-[10px] border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-white/15 dark:bg-[#1c2436]">
@@ -53,8 +42,12 @@ function RoadmapView({
     steps.length > 0 ? Math.round((completedCount / steps.length) * 100) : 0;
   const isTrackComplete = steps.length > 0 && completedCount === steps.length;
 
+  const visibleSteps = steps.filter((step) =>
+    costFilter === 'all' ? true : step.cost === costFilter
+  );
+
   function handleDownloadBadge() {
-    const svgContent = buildBadgeSvg(selectedTrack, learnerName);
+    const svgContent = buildBadgeSvgString(selectedTrack, learnerName);
     const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -118,106 +111,137 @@ function RoadmapView({
         </div>
       </div>
 
-      <div className="space-y-4">
-        {steps.map((step, index) => {
-          const isDone = completedStepIds.includes(step.id);
-          const isFree = step.cost === 'free';
-
-          return (
-            <article
-              key={step.id}
-              className={`rounded-[10px] border p-5 transition-colors ${
-                isDone
-                  ? 'border-emerald-600/50 bg-emerald-50/50 dark:border-[#03C988]/50 dark:bg-[#08312B]/40'
-                  : 'border-slate-200 bg-white dark:border-white/10 dark:bg-[#1c2436]'
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-md border border-slate-200 bg-white p-1 dark:border-white/15 dark:bg-[#1c2436]">
+          {[
+            { id: 'all', label: `All Steps (${steps.length})` },
+            { id: 'free', label: 'Free Only' },
+            { id: 'paid', label: 'Paid Only' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setCostFilter(tab.id)}
+              className={`rounded px-3 py-1.5 text-xs font-semibold transition-colors ${
+                costFilter === tab.id
+                  ? 'bg-slate-900 text-white dark:bg-[#233950] dark:text-[#EFCD68]'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-[#99A3B6] dark:hover:text-[#F3F4F6]'
               }`}
             >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-semibold text-slate-500 tabular-nums dark:text-[#99A3B6]">
-                      STEP {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold uppercase ${
-                        isFree
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-[#08312B] dark:text-[#03C988]'
-                          : 'bg-red-100 text-red-800 dark:bg-[#3A1409] dark:text-[#F0806B]'
-                      }`}
-                    >
-                      {step.cost}
-                    </span>
-                    <span className="font-mono text-xs text-slate-500 dark:text-[#99A3B6]">
-                      {step.duration}
-                    </span>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {visibleSteps.length === 0 ? (
+        <div className="rounded-[10px] border border-slate-200 bg-white p-6 text-center text-sm text-slate-600 dark:border-white/10 dark:bg-[#1c2436] dark:text-[#99A3B6]">
+          No {costFilter} steps in this track. Switch back to All Steps.
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {visibleSteps.map((step, index) => {
+            const isDone = completedStepIds.includes(step.id);
+            const isFree = step.cost === 'free';
+
+            return (
+              <article
+                key={step.id}
+                className={`rounded-[10px] border p-5 transition-colors ${
+                  isDone
+                    ? 'border-emerald-600/50 bg-emerald-50/50 dark:border-[#03C988]/50 dark:bg-[#08312B]/40'
+                    : 'border-slate-200 bg-white dark:border-white/10 dark:bg-[#1c2436]'
+                }`}
+              >
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-mono text-xs font-semibold text-slate-500 tabular-nums dark:text-[#99A3B6]">
+                        STEP {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold uppercase ${
+                          isFree
+                            ? 'bg-emerald-100 text-emerald-800 dark:bg-[#08312B] dark:text-[#03C988]'
+                            : 'bg-red-100 text-red-800 dark:bg-[#3A1409] dark:text-[#F0806B]'
+                        }`}
+                      >
+                        {step.cost}
+                      </span>
+                      <span className="font-mono text-xs text-slate-500 dark:text-[#99A3B6]">
+                        {step.duration}
+                      </span>
+                    </div>
+
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-[#F3F4F6]">
+                      {step.title}
+                    </h2>
+
+                    <p className="text-sm text-slate-600 dark:text-[#99A3B6]">
+                      Provider:{' '}
+                      <strong className="text-slate-800 dark:text-[#F3F4F6]">
+                        {step.provider}
+                      </strong>{' '}
+                      &middot; Unlocks:{' '}
+                      <strong className="text-amber-700 dark:text-[#EFCD68]">
+                        {step.unlocks}
+                      </strong>
+                    </p>
                   </div>
 
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-[#F3F4F6]">
-                    {step.title}
-                  </h2>
-
-                  <p className="text-sm text-slate-600 dark:text-[#99A3B6]">
-                    Provider:{' '}
-                    <strong className="text-slate-800 dark:text-[#F3F4F6]">
-                      {step.provider}
-                    </strong>{' '}
-                    &middot; Unlocks:{' '}
-                    <strong className="text-amber-700 dark:text-[#EFCD68]">
-                      {step.unlocks}
-                    </strong>
-                  </p>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <a
+                      href={step.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFCD68] dark:border-white/15 dark:bg-[#233950] dark:text-[#F3F4F6] dark:hover:bg-[#233950]/80"
+                    >
+                      Open Resource
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => onToggleStep(step.id)}
+                      aria-pressed={isDone}
+                      className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFCD68] ${
+                        isDone
+                          ? 'bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-[#03C988] dark:text-[#161925]'
+                          : 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-[#EFCD68] dark:text-[#161925] dark:hover:bg-[#EFCD68]/90'
+                      }`}
+                    >
+                      {isDone ? 'Completed' : 'Mark Complete'}
+                    </button>
+                  </div>
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <a
-                    href={step.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-md border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFCD68] dark:border-white/15 dark:bg-[#233950] dark:text-[#F3F4F6] dark:hover:bg-[#233950]/80"
-                  >
-                    Open Resource
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => onToggleStep(step.id)}
-                    aria-pressed={isDone}
-                    className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFCD68] ${
-                      isDone
-                        ? 'bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-[#03C988] dark:text-[#161925]'
-                        : 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-[#EFCD68] dark:text-[#161925] dark:hover:bg-[#EFCD68]/90'
-                    }`}
-                  >
-                    {isDone ? 'Completed' : 'Mark Complete'}
-                  </button>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
 
       {isTrackComplete && (
         <div className="win-card rounded-[10px] border border-emerald-600/50 bg-emerald-50 p-6 dark:border-[#03C988]/50 dark:bg-[#08312B]/60">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-2">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-[#03C988]">
                 Track Completed &middot; Badge Unlocked
               </p>
-              <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-[#F3F4F6]">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-[#F3F4F6]">
                 {selectedTrack} Specialization Badge
               </h2>
-              <p className="mt-1 text-sm text-slate-600 dark:text-[#99A3B6]">
-                Awarded to <strong>{learnerName || 'Navig8 Learner'}</strong>. Download
-                your SVG credential or view it in your Profile.
+              <p className="text-sm text-slate-600 dark:text-[#99A3B6]">
+                Awarded to <strong>{learnerName || 'Navig8 Learner'}</strong>. Saved to
+                your Profile and ready to download.
               </p>
+              <button
+                type="button"
+                onClick={handleDownloadBadge}
+                className="mt-2 rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFCD68] dark:bg-[#03C988] dark:text-[#161925] dark:hover:bg-[#03C988]/90"
+              >
+                Download SVG Badge
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={handleDownloadBadge}
-              className="rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFCD68] dark:bg-[#03C988] dark:text-[#161925] dark:hover:bg-[#03C988]/90"
-            >
-              Download SVG Badge
-            </button>
+
+            <BadgePreview trackName={selectedTrack} learnerName={learnerName} />
           </div>
         </div>
       )}

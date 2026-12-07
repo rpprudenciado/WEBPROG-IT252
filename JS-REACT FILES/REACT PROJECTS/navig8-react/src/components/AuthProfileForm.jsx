@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import BadgePreview from './BadgePreview.jsx';
 
 function AuthProfileForm({
   userProfile,
@@ -216,7 +217,7 @@ function AuthProfileForm({
             Completed Career Milestones
           </h2>
           <p className="mt-1 text-sm text-slate-600 dark:text-[#99A3B6]">
-            Tracks where you finished every sequenced step earn a specialization badge.
+            Tracks where you finished every sequenced step earn a live specialization badge.
           </p>
 
           {earnedBadges.length === 0 ? (
@@ -225,24 +226,13 @@ function AuthProfileForm({
               badge.
             </p>
           ) : (
-            <div className="mt-4 space-y-2.5">
+            <div className="mt-4 space-y-4">
               {earnedBadges.map((badgeTrack) => (
-                <div
+                <BadgePreview
                   key={badgeTrack}
-                  className="flex items-center justify-between rounded-md border border-emerald-600/40 bg-emerald-50 px-4 py-3 dark:border-[#03C988]/40 dark:bg-[#08312B]"
-                >
-                  <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-[#F3F4F6]">
-                      {badgeTrack}
-                    </p>
-                    <p className="font-mono text-xs text-emerald-700 dark:text-[#03C988]">
-                      Verified Pathway Complete
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 font-mono text-xs font-semibold text-white dark:bg-[#03C988] dark:text-[#161925]">
-                    Badge
-                  </span>
-                </div>
+                  trackName={badgeTrack}
+                  learnerName={userProfile.fullName}
+                />
               ))}
             </div>
           )}

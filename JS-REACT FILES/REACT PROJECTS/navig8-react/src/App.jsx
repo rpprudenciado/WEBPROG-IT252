@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import AuthProfileForm from './components/AuthProfileForm.jsx';
 import BlogSection from './components/BlogSection.jsx';
 import Footer from './components/Footer.jsx';
@@ -8,28 +8,81 @@ import RoadmapView from './components/RoadmapView.jsx';
 import TrackCard from './components/TrackCard.jsx';
 import { FAQS, ROADMAP_DATA, TRACKS } from './data/navig8Data.js';
 
+const STORAGE_KEY = 'navig8_react_state_v1';
+
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
 function App() {
-  const [isDark, setIsDark] = useState(true);
+  const [savedInitial] = useState(loadSavedState);
+
+  const [isDark, setIsDark] = useState(
+    typeof savedInitial.isDark === 'boolean' ? savedInitial.isDark : true
+  );
   const [activeScreen, setActiveScreen] = useState('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const [trackMode, setTrackMode] = useState('specialization');
   const [trackSearch, setTrackSearch] = useState('');
-  const [selectedTrack, setSelectedTrack] = useState(null);
-  const [completedByTrack, setCompletedByTrack] = useState({});
+  const [selectedTrack, setSelectedTrack] = useState(savedInitial.selectedTrack || null);
+  const [completedByTrack, setCompletedByTrack] = useState(
+    savedInitial.completedByTrack || {}
+  );
 
   const [quizAnswers, setQuizAnswers] = useState({ q1: '', q2: '', q3: '' });
   const [quizError, setQuizError] = useState('');
   const [quizResult, setQuizResult] = useState('');
 
   const [blogSearch, setBlogSearch] = useState('');
-  const [userProfile, setUserProfile] = useState({
-    fullName: '',
-    email: '',
-    targetGoal: '',
-  });
-  const [externalCerts, setExternalCerts] = useState([]);
+  const [bookmarkedArticleIds, setBookmarkedArticleIds] = useState(
+    savedInitial.bookmarkedArticleIds || []
+  );
+  const [userProfile, setUserProfile] = useState(
+    savedInitial.userProfile || {
+      fullName: '',
+      email: '',
+      targetGoal: '',
+    }
+  );
+  const [externalCerts, setExternalCerts] = useState(savedInitial.externalCerts || []);
   const [toastMessage, setToastMessage] = useState('');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          isDark,
+          selectedTrack,
+          completedByTrack,
+          bookmarkedArticleIds,
+          userProfile,
+          externalCerts,
+        })
+      );
+    } catch {
+      // Ignore storage quota errors cleanly
+    }
+  }, [
+    isDark,
+    selectedTrack,
+    completedByTrack,
+    bookmarkedArticleIds,
+    userProfile,
+    externalCerts,
+  ]);
+
+  useEffect(() => {
+    if (!toastMessage) return undefined;
+    const timer = setTimeout(() => setToastMessage(''), 3000);
+    return () => clearTimeout(timer);
+  }, [toastMessage]);
 
   function handleSelectScreen(screenId) {
     setActiveScreen(screenId);
@@ -91,6 +144,14 @@ function App() {
         ? current.filter((id) => id !== stepId)
         : [...current, stepId];
       return { ...prev, [selectedTrack]: updated };
+    });
+  }
+
+  function handleToggleBookmark(articleId) {
+    setBookmarkedArticleIds((prev) => {
+      const isSaved = prev.includes(articleId);
+      setToastMessage(isSaved ? 'Removed article bookmark.' : 'Article bookmarked.');
+      return isSaved ? prev.filter((id) => id !== articleId) : [...prev, articleId];
     });
   }
 
@@ -293,6 +354,8 @@ function App() {
               articles={visibleArticles}
               searchQuery={blogSearch}
               onSearchChange={setBlogSearch}
+              bookmarkedIds={bookmarkedArticleIds}
+              onToggleBookmark={handleToggleBookmark}
             />
           )}
 
