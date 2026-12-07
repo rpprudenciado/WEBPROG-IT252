@@ -1,9 +1,16 @@
 function Footer() {
   return (
-    <footer className="mt-auto border-t border-[#B8C4DC] bg-[#EAEAEA] px-5 py-6 text-center text-xs text-[#5B6576] dark:border-white/10 dark:bg-[#161925] dark:text-[#99A3B6]">
-      <div className="mx-auto max-w-[1100px] space-y-1">
-        <p className="font-semibold text-[#1B2333] dark:text-[#F3F4F6]">Navig8.tech</p>
-        <p>Rhona-Mae Prudenciado</p>
+    <footer className="mt-auto border-t border-[#B8C4DC] bg-[#EAEAEA] px-5 py-8 dark:border-white/10 dark:bg-[#161925]">
+      <div className="mx-auto flex max-w-[1100px] flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left">
+        <p className="text-base font-bold tracking-tight text-[#1B2333] dark:text-[#F3F4F6]">
+          NAVIG<span className="text-[#9A7A1E] dark:text-[#EFCD68]">8</span>
+          <span className="font-mono text-sm font-medium text-[#5B6576] dark:text-[#99A3B6]">
+            .tech
+          </span>
+        </p>
+        <p className="text-sm font-medium text-[#5B6576] dark:text-[#99A3B6]">
+          Rhona-Mae Prudenciado
+        </p>
       </div>
     </footer>
   );
