@@ -196,11 +196,12 @@ function App() {
 
   return (
     <div className={isDark ? 'dark' : ''}>
-      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 transition-colors dark:bg-[#161925] dark:text-[#F3F4F6]">
+      <div className="nv-shell flex min-h-screen flex-col transition-colors">
         <Navbar
           activeScreen={activeScreen}
           onSelectScreen={handleSelectScreen}
           selectedTrack={selectedTrack}
+          learnerName={userProfile.fullName}
           isDark={isDark}
           onToggleDark={() => setIsDark((prev) => !prev)}
           isMobileMenuOpen={isMobileMenuOpen}

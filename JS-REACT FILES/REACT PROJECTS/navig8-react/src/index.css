@@ -2,6 +2,30 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --nv-bg: #EAEAEA;
+  --nv-surface: #D2DAEA;
+  --nv-surface-soft: #DEE5F1;
+  --nv-text: #1B2333;
+  --nv-text-muted: #5B6576;
+  --nv-border: #B8C4DC;
+  --nv-border-strong: #9FB0CF;
+  --nv-accent: #9A7A1E;
+  --nv-emerald: #03966F;
+}
+
+.dark {
+  --nv-bg: #161925;
+  --nv-surface: #233950;
+  --nv-surface-soft: #1c2436;
+  --nv-text: #F3F4F6;
+  --nv-text-muted: #99A3B6;
+  --nv-border: rgba(255, 255, 255, 0.08);
+  --nv-border-strong: rgba(255, 255, 255, 0.16);
+  --nv-accent: #EFCD68;
+  --nv-emerald: #03C988;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -18,6 +42,16 @@
   code, pre, .font-mono {
     font-family: 'IBM Plex Mono', monospace;
   }
+}
+
+.nv-shell {
+  background-color: var(--nv-bg);
+  color: var(--nv-text);
+}
+
+.nv-card {
+  background-color: var(--nv-surface-soft);
+  border-color: var(--nv-border-strong);
 }
 
 .win-card {
