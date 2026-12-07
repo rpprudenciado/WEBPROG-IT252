@@ -28,6 +28,8 @@ function App() {
     email: '',
     targetGoal: '',
   });
+  const [externalCerts, setExternalCerts] = useState([]);
+  const [toastMessage, setToastMessage] = useState('');
 
   function handleSelectScreen(screenId) {
     setActiveScreen(screenId);
@@ -35,7 +37,17 @@ function App() {
   }
 
   function handleSelectTrack(trackName) {
-    setSelectedTrack((prev) => (prev === trackName ? null : trackName));
+    setSelectedTrack((prev) => {
+      const next = prev === trackName ? null : trackName;
+      setToastMessage(next ? `Active track set to ${next}.` : 'Track selection cleared.');
+      return next;
+    });
+  }
+
+  function handleClearTrack() {
+    setSelectedTrack(null);
+    setToastMessage('Track selection cleared.');
+    setActiveScreen('tracks');
   }
 
   function handleQuizChange(questionId, value) {
@@ -67,6 +79,7 @@ function App() {
 
   function handleSelectTrackFromQuiz(trackName) {
     setSelectedTrack(trackName);
+    setToastMessage(`Loaded ${trackName} roadmap.`);
     setActiveScreen('roadmap');
   }
 
@@ -79,6 +92,16 @@ function App() {
         : [...current, stepId];
       return { ...prev, [selectedTrack]: updated };
     });
+  }
+
+  function handleAddCert(newCert) {
+    setExternalCerts((prev) => [newCert, ...prev]);
+    setToastMessage(`Added certification: ${newCert.title}`);
+  }
+
+  function handleDeleteCert(targetId) {
+    setExternalCerts((prev) => prev.filter((cert) => cert.id !== targetId));
+    setToastMessage('Certification removed.');
   }
 
   const normalizedTrackQuery = trackSearch.toLowerCase().trim();
@@ -102,6 +125,13 @@ function App() {
 
   const activeSteps = selectedTrack ? ROADMAP_DATA[selectedTrack] || [] : [];
   const activeCompletedIds = selectedTrack ? completedByTrack[selectedTrack] || [] : [];
+  const selectedTrackObj = TRACKS.find((track) => track.name === selectedTrack);
+
+  const earnedBadges = Object.keys(completedByTrack).filter((trackName) => {
+    const steps = ROADMAP_DATA[trackName] || [];
+    const done = completedByTrack[trackName] || [];
+    return steps.length > 0 && done.length === steps.length;
+  });
 
   return (
     <div className={isDark ? 'dark' : ''}>
@@ -115,6 +145,25 @@ function App() {
           isMobileMenuOpen={isMobileMenuOpen}
           onToggleMobileMenu={() => setIsMobileMenuOpen((prev) => !prev)}
         />
+
+        {toastMessage && (
+          <div className="mx-auto mt-4 w-full max-w-[1100px] px-5">
+            <div
+              role="status"
+              className="flex items-center justify-between gap-4 rounded-md border border-emerald-600/40 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-800 dark:border-[#03C988]/40 dark:bg-[#08312B] dark:text-[#03C988]"
+            >
+              <span>{toastMessage}</span>
+              <button
+                type="button"
+                onClick={() => setToastMessage('')}
+                aria-label="Dismiss notification"
+                className="font-mono text-xs underline hover:no-underline"
+              >
+                Dismiss
+              </button>
+            </div>
+          </div>
+        )}
 
         <main className="mx-auto w-full max-w-[1100px] flex-1 px-5 py-8">
           {activeScreen === 'home' && (
@@ -145,7 +194,7 @@ function App() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-slate-200 bg-white p-4 dark:border-white/15 dark:bg-[#1c2436]">
+              <div className="win-card flex flex-wrap items-center justify-between gap-4 rounded-[10px] border border-slate-200 bg-white p-4 shadow-sm dark:border-white/15 dark:bg-[#1c2436]">
                 <div>
                   <p className="font-mono text-xs text-slate-500 dark:text-[#99A3B6]">
                     ~/tracks/selection-status
@@ -229,9 +278,12 @@ function App() {
           {activeScreen === 'roadmap' && (
             <RoadmapView
               selectedTrack={selectedTrack}
+              trackArticle={selectedTrackObj?.article}
+              learnerName={userProfile.fullName}
               steps={activeSteps}
               completedStepIds={activeCompletedIds}
               onToggleStep={handleToggleStep}
+              onClearTrack={handleClearTrack}
               onBrowseTracks={() => handleSelectScreen('tracks')}
             />
           )}
@@ -251,6 +303,10 @@ function App() {
               selectedTrack={selectedTrack}
               completedCount={activeCompletedIds.length}
               totalSteps={activeSteps.length}
+              earnedBadges={earnedBadges}
+              externalCerts={externalCerts}
+              onAddCert={handleAddCert}
+              onDeleteCert={handleDeleteCert}
             />
           )}
         </main>

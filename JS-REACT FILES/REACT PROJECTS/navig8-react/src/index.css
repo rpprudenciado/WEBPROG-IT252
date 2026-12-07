@@ -6,13 +6,50 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Karla', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scrollbar-width: thin;
+    scrollbar-color: #233950 #161925;
   }
 
   h1, h2, h3, h4 {
     font-family: 'Sora', sans-serif;
+    letter-spacing: -0.01em;
   }
 
   code, pre, .font-mono {
     font-family: 'IBM Plex Mono', monospace;
   }
+}
+
+.win-card {
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.win-card:hover {
+  transform: translateY(-2px);
+}
+
+.bracket-tl,
+.bracket-br {
+  pointer-events: none;
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.bracket-tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid #EFCD68;
+  border-left: 2px solid #EFCD68;
+  border-top-left-radius: 10px;
+}
+
+.bracket-br {
+  right: -1px;
+  bottom: -1px;
+  border-right: 2px solid #03C988;
+  border-bottom: 2px solid #03C988;
+  border-bottom-right-radius: 10px;
 }

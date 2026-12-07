@@ -1,14 +1,17 @@
 function TrackCard({ track, isSelected, onSelectTrack }) {
   return (
     <article
-      className={`flex flex-col justify-between rounded-[10px] border p-5 transition-all ${
+      className={`win-card flex flex-col justify-between rounded-[10px] border p-5 shadow-sm ${
         isSelected
-          ? 'border-emerald-600 bg-emerald-50/70 shadow-sm dark:border-[#03C988] dark:bg-[#1f2b3e]'
-          : 'border-slate-200 bg-white hover:border-slate-300 dark:border-white/10 dark:bg-[#1c2436] dark:hover:border-white/25'
+          ? 'border-emerald-600 bg-emerald-50/80 shadow-md dark:border-[#03C988] dark:bg-[#1f2b3e]'
+          : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-md dark:border-white/10 dark:bg-[#1c2436] dark:hover:border-white/25'
       }`}
     >
+      <span className="bracket-tl" aria-hidden="true" />
+      <span className="bracket-br" aria-hidden="true" />
+
       <div>
-        <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="mb-2.5 flex items-center justify-between gap-2">
           <span className="font-mono text-xs text-slate-500 dark:text-[#99A3B6]">
             ~/tracks/{track.slug}
           </span>
@@ -33,7 +36,7 @@ function TrackCard({ track, isSelected, onSelectTrack }) {
         type="button"
         onClick={() => onSelectTrack(track.name)}
         aria-pressed={isSelected}
-        className={`mt-4 w-full rounded-md px-3 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFCD68] ${
+        className={`mt-5 w-full rounded-md px-3 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EFCD68] ${
           isSelected
             ? 'bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-[#03C988] dark:text-[#161925] dark:hover:bg-[#03C988]/90'
             : 'border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 dark:border-white/15 dark:bg-[#233950] dark:text-[#F3F4F6] dark:hover:bg-[#233950]/80'
