@@ -144,7 +144,7 @@ function AuthProfileForm({
                 type="text"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="e.g., Rhona-Mae Prudenciado"
+                placeholder="Enter your full name"
                 className="w-full rounded-md border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EFCD68] dark:border-white/15 dark:bg-[#161925] dark:text-[#F3F4F6]"
               />
             </div>
@@ -161,7 +161,7 @@ function AuthProfileForm({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@example.com"
+                placeholder="you@domain.com"
                 className="w-full rounded-md border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EFCD68] dark:border-white/15 dark:bg-[#161925] dark:text-[#F3F4F6]"
               />
             </div>
@@ -178,7 +178,7 @@ function AuthProfileForm({
                 type="text"
                 value={targetGoal}
                 onChange={(e) => setTargetGoal(e.target.value)}
-                placeholder="e.g., Complete Cloud Practitioner Foundations this term"
+                placeholder="Describe your learning goal for this term"
                 className="w-full rounded-md border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EFCD68] dark:border-white/15 dark:bg-[#161925] dark:text-[#F3F4F6]"
               />
             </div>
@@ -268,7 +268,7 @@ function AuthProfileForm({
                 type="text"
                 value={certTitle}
                 onChange={(e) => setCertTitle(e.target.value)}
-                placeholder="e.g., AWS Cloud Practitioner"
+                placeholder="Enter certification name"
                 className="w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EFCD68] dark:border-white/15 dark:bg-[#161925] dark:text-[#F3F4F6]"
               />
             </div>
@@ -286,7 +286,7 @@ function AuthProfileForm({
                   type="text"
                   value={certIssuer}
                   onChange={(e) => setCertIssuer(e.target.value)}
-                  placeholder="e.g., Amazon Web Services"
+                  placeholder="Enter issuing organization"
                   className="w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EFCD68] dark:border-white/15 dark:bg-[#161925] dark:text-[#F3F4F6]"
                 />
               </div>
