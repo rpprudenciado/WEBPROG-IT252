@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: AuthProfileForm.jsx
+DESCRIPTION: Learner portfolio summary, controlled profile editor, and outside certification manager.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 import { useState } from 'react';
 import BadgePreview from './BadgePreview.jsx';
 

@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: RoadmapView.jsx
+DESCRIPTION: Sequenced roadmap view with Free/Paid filter, progress bar, and SVG badge unlock.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 import { useState } from 'react';
 import { buildBadgeSvgString } from '../utils/badgeSvg.js';
 import BadgePreview from './BadgePreview.jsx';

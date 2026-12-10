@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: BadgePreview.jsx
+DESCRIPTION: Reusable SVG specialization badge preview component.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 import { ISSUED_DATE } from '../utils/badgeSvg.js';
 
 function BadgePreview({ trackName, learnerName }) {

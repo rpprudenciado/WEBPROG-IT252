@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: navig8Data.js
+DESCRIPTION: Structured arrays for career tracks, roadmap steps, quiz questions, and FAQs.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 export const VALUE_PROPS = [
   {
     id: 'sequenced',

@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: HeroQuiz.jsx
+DESCRIPTION: Landing hero, terminal roadmap preview, 1-minute career quiz, and FAQ accordion.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 import { QUIZ_QUESTIONS, VALUE_PROPS } from '../data/navig8Data';
 
 function HeroQuiz({

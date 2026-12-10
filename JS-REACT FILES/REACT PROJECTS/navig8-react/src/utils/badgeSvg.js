@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: badgeSvg.js
+DESCRIPTION: Pure SVG generator and issued-date helper for Navig8 specialization badges.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 export const ISSUED_DATE = new Date().toISOString().slice(0, 10);
 
 export function buildBadgeSvgString(trackName, learnerName) {

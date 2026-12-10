@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: App.jsx
+DESCRIPTION: Root application orchestrator managing shared state, localStorage persistence, and views.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 import { useEffect, useState } from 'react';
 import AuthProfileForm from './components/AuthProfileForm.jsx';
 import BlogSection from './components/BlogSection.jsx';

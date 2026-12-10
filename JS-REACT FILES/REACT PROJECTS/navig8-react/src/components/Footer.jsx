@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: Footer.jsx
+DESCRIPTION: Responsive footer displaying NAVIG8.tech branding and author attribution.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 function Footer() {
   return (
     <footer className="mt-auto border-t border-[#B8C4DC] bg-[#EAEAEA] px-5 py-8 dark:border-white/10 dark:bg-[#161925]">

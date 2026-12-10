@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: TrackCard.jsx
+DESCRIPTION: Reusable track selection card rendered via .map() with destructured props.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 function TrackCard({ track, isSelected, onSelectTrack }) {
   return (
     <article

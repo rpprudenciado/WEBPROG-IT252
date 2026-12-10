@@ -1,3 +1,17 @@
+/*
+PROGRAM NAME: index.css
+DESCRIPTION: Tailwind CSS v4 theme tokens, Dark/Light Mode variables, and card bracket utilities.
+AUTHOR: Prudenciado, Rhona-Mae
+DATE COMPILED: DEC. 07, 2026
+
+================================================================================
+     DATE                      DESCRIPTION                    PROGRAMMER NAME   
+================================================================================
+  12/07/2026                     INITIAL                            RMP         
+  12/10/2026                 ADDED SOP HEADER                       RMP         
+================================================================================
+*/
+
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
